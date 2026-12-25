@@ -148,8 +148,22 @@ fn published_libraries_link_the_package_repository() {
         .and_then(Path::parent)
         .unwrap();
     let build = fs::read_to_string(root.join("build.gradle.kts")).unwrap();
-    let address = env!("CARGO_PKG_REPOSITORY").trim_start_matches("https://");
-    assert_eq!(build.matches(address).count(), 4);
+    let links: Vec<&str> = build
+        .lines()
+        .map(str::trim)
+        .filter(|line| line.contains("github.com"))
+        .collect();
+    let repository = env!("CARGO_PKG_REPOSITORY");
+    let address = repository.trim_start_matches("https://");
+    assert_eq!(
+        links,
+        [
+            format!("url = \"{repository}\""),
+            format!("connection = \"scm:git:{repository}.git\""),
+            format!("developerConnection = \"scm:git:ssh://git@{address}.git\""),
+            format!("url = \"{repository}\""),
+        ]
+    );
 }
 
 #[test]
