@@ -142,6 +142,17 @@ fn repository_documents_and_packages_the_supported_contract() {
 }
 
 #[test]
+fn published_libraries_link_the_package_repository() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .and_then(Path::parent)
+        .unwrap();
+    let build = fs::read_to_string(root.join("build.gradle.kts")).unwrap();
+    let address = env!("CARGO_PKG_REPOSITORY").trim_start_matches("https://");
+    assert_eq!(build.matches(address).count(), 4);
+}
+
+#[test]
 fn dependency_fixtures_follow_the_version_catalog() {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
