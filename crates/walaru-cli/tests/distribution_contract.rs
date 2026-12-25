@@ -117,15 +117,12 @@ fn repository_documents_and_packages_the_supported_contract() {
     );
 
     let security = fs::read_to_string(root.join("SECURITY.md")).unwrap();
-    assert!(
-        security.contains("https://github.com/P4suta/walaru/security/advisories/new"),
-        "security policy must link directly to private vulnerability reporting"
-    );
+    assert!(security.contains("https://github.com/34dipity/walaru/security/advisories/new"));
 
     let renovate = fs::read_to_string(root.join("renovate.json")).unwrap();
     assert!(
-        renovate.contains("\"github>P4suta/renovate-config\""),
-        "dependency updates must follow the shared P4suta/renovate-config policy"
+        renovate.contains("\"github>34dipity/renovate-config\""),
+        "dependency updates must follow the shared 34dipity/renovate-config policy"
     );
 
     let vscode = fs::read_to_string(root.join("clients/vscode/client.js")).unwrap();
