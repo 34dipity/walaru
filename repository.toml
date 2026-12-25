@@ -2,7 +2,7 @@ name = "Walaru"
 summary = "An unreleased tool for local failure analysis and replay of Java and Kotlin tests"
 install = """
 # Requires JDK 21 or later.
-git clone https://github.com/P4suta/walaru.git
+git clone https://github.com/34dipity/walaru.git
 cd walaru
 """
 usage_language = "sh"
@@ -23,4 +23,4 @@ apache_sha256 = "dc9b1a6cfb5e509a03cb4f130011f877a529fd0f204bde0047d027e9969cc8a
 
 [[consent]]
 contributor = "Yasunobu"
-evidence = "https://github.com/P4suta/walaru/commit/7660d0233161eebc5c4369b5776c8d3c442def00"
+evidence = "https://github.com/34dipity/walaru/commit/7660d0233161eebc5c4369b5776c8d3c442def00"

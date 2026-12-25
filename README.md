@@ -6,7 +6,7 @@ An unreleased tool for local failure analysis and replay of Java and Kotlin test
 
 ```sh
 # Requires JDK 21 or later.
-git clone https://github.com/P4suta/walaru.git
+git clone https://github.com/34dipity/walaru.git
 cd walaru
 ```
 
