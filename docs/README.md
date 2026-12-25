@@ -25,7 +25,7 @@ Release checks cover Java 21 and 25, Gradle and Maven, JUnit Platform including 
 The repository contains intentionally failing Java and Kotlin examples.
 
 ```bash
-git clone https://github.com/P4suta/walaru.git
+git clone https://github.com/34dipity/walaru.git
 cd walaru/examples/java-library-first
 ../../gradlew walaruExplain       # expected exit: test failure
 ```

@@ -55,7 +55,7 @@ subprojects {
             publications.withType<MavenPublication>().configureEach {
                 pom {
                     name = project.name
-                    url = "https://github.com/P4suta/walaru"
+                    url = "https://github.com/34dipity/walaru"
                     licenses {
                         license {
                             name = "Apache License 2.0"
@@ -67,9 +67,9 @@ subprojects {
                         }
                     }
                     scm {
-                        connection = "scm:git:https://github.com/P4suta/walaru.git"
-                        developerConnection = "scm:git:ssh://git@github.com/P4suta/walaru.git"
-                        url = "https://github.com/P4suta/walaru"
+                        connection = "scm:git:https://github.com/34dipity/walaru.git"
+                        developerConnection = "scm:git:ssh://git@github.com/34dipity/walaru.git"
+                        url = "https://github.com/34dipity/walaru"
                     }
                     developers {
                         developer {

@@ -117,15 +117,12 @@ fn repository_documents_and_packages_the_supported_contract() {
     );
 
     let security = fs::read_to_string(root.join("SECURITY.md")).unwrap();
-    assert!(
-        security.contains("https://github.com/P4suta/walaru/security/advisories/new"),
-        "security policy must link directly to private vulnerability reporting"
-    );
+    assert!(security.contains("https://github.com/34dipity/walaru/security/advisories/new"));
 
     let renovate = fs::read_to_string(root.join("renovate.json")).unwrap();
     assert!(
-        renovate.contains("\"github>P4suta/renovate-config\""),
-        "dependency updates must follow the shared P4suta/renovate-config policy"
+        renovate.contains("\"github>34dipity/renovate-config\""),
+        "dependency updates must follow the shared 34dipity/renovate-config policy"
     );
 
     let vscode = fs::read_to_string(root.join("clients/vscode/client.js")).unwrap();
@@ -142,6 +139,31 @@ fn repository_documents_and_packages_the_supported_contract() {
         fs::read_to_string(root.join("clients/intellij/walaru-external-tools.xml")).unwrap();
     assert!(intellij.contains("$ProjectFileDir$"));
     assert!(intellij.contains("--format json"));
+}
+
+#[test]
+fn published_libraries_link_the_package_repository() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .and_then(Path::parent)
+        .unwrap();
+    let build = fs::read_to_string(root.join("build.gradle.kts")).unwrap();
+    let links: Vec<&str> = build
+        .lines()
+        .map(str::trim)
+        .filter(|line| line.contains("github.com"))
+        .collect();
+    let repository = env!("CARGO_PKG_REPOSITORY");
+    let address = repository.trim_start_matches("https://");
+    assert_eq!(
+        links,
+        [
+            format!("url = \"{repository}\""),
+            format!("connection = \"scm:git:{repository}.git\""),
+            format!("developerConnection = \"scm:git:ssh://git@{address}.git\""),
+            format!("url = \"{repository}\""),
+        ]
+    );
 }
 
 #[test]
